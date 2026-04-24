@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tricity Real Estate Leads</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+header {
+    background: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa') center/cover no-repeat;
+    height: 90vh;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.cta-btn {
+    padding: 15px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.primary {
+    background: #ff6b00;
+    color: white;
+}
+
+.secondary {
+    background: white;
+    color: #333;
+}
+
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-section {
+    background: #1e293b;
+    color: white;
+}
+
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button.submit {
+    width: 100%;
+    background: #ff6b00;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="overlay">
+        <h1>Find Your Dream Home in Tricity</h1>
+        <p>2BHK, 3BHK, Luxury Villas & Plots in Chandigarh, Mohali & Panchkula</p>
+        
+        <button class="cta-btn primary" onclick="openWhatsApp()">Get Price List</button>
+        <button class="cta-btn secondary" onclick="scrollToForm()">Book Free Site Visit</button>
+    </div>
+</header>
+
+<section class="section">
+    <h2>Why Choose Us?</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Verified Properties</h3>
+            <p>Only RERA approved and trusted builders</p>
+        </div>
+        <div class="card">
+            <h3>Best Deals</h3>
+            <p>Exclusive pricing and offers</p>
+        </div>
+        <div class="card">
+            <h3>Free Consultation</h3>
+            <p>Expert guidance for your investment</p>
+        </div>
+    </div>
+</section>
+
+<section class="section form-section">
+    <h2>Get Instant Details</h2>
+    <p>Fill the form and get best property deals on WhatsApp</p>
+
+    <form id="leadForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    
+    <select id="property">
+        <option>Select Property Type</option>
+        <option>2 BHK</option>
+        <option>3 BHK</option>
+        <option>Villa</option>
+        <option>Plots</option>
+    </select>
+
+    <button type="submit" class="submit">Get Details Now</button>
+</form>
+</section>
+
+<footer>
+    <p>© 2026 Tricity Property Experts | All Rights Reserved</p>
+</footer>
+<script>
+    
+function openWhatsApp() {
+    window.open("https://wa.me/919876543210?text=Hi%20I%20want%20price%20list", "_blank");
+}
+
+function scrollToForm() {
+    document.querySelector(".form-section").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+console.log("JS Loaded ✅");
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("leadForm");
+
+    if (!form) {
+        console.error("❌ Form not found");
+        return;
+    }
+
+    console.log("✅ Form Found");
+
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        console.log("🚀 Form Submitted");
+
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const property = document.getElementById("property").value;
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/lead", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name, phone, property })
+            });
+
+            const result = await response.json();
+
+            alert("✅ Lead Submitted Successfully!");
+            form.reset();
+
+        } catch (error) {
+            console.error("❌ Error:", error);
+            alert("❌ Error submitting form");
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
