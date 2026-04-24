@@ -28,6 +28,10 @@ def capture_lead(lead: Lead):
     # 👉 Later: save to DB / send WhatsApp / Google Sheets
     return {"message": "Lead captured successfully"}
 
+@app.get("/")
+def home():
+    return {"message": "Real Estate API is Live 🚀"}
+
 import uvicorn
 
 if __name__ == "__main__":
